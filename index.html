@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">✓</div>
+        <div>
+          <h1>Task Manager</h1>
+          <div class="sub">Add, edit, filter & get reminders. Saved to your browser.</div>
+        </div>
+      </div>
+      <div class="pill">
+        Remind <strong id="remindLeadLabel">1h</strong> before •
+        <button id="notifBtn" class="btn btn-secondary" style="padding:6px 10px">Enable Notifications</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Create / Edit -->
+      <section class="card" aria-labelledby="formTitle">
+        <div class="body">
+          <h2 id="formTitle">Create Task</h2>
+          <form id="taskForm" class="form-grid">
+            <input type="hidden" id="taskId" />
+            <div class="field">
+              <label for="title">Title <span aria-hidden>*</span></label>
+              <input id="title" type="text" placeholder="e.g. Submit assignment" required />
+            </div>
+            <div class="field">
+              <label for="desc">Description</label>
+              <textarea id="desc" placeholder="Optional details…"></textarea>
+            </div>
+            <div class="field">
+              <label for="due">Due date & time <span aria-hidden>*</span></label>
+              <input id="due" type="datetime-local" required />
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="saveBtn">Save Task</button>
+              <button class="btn btn-secondary" type="reset" id="resetBtn">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- List / Controls -->
+      <section class="card" aria-labelledby="listTitle">
+        <div class="body">
+          <div class="row" style="margin-bottom:10px">
+            <h2 id="listTitle" style="margin:0">Your Tasks</h2>
+            <div class="pill" id="countPill">0 tasks</div>
+          </div>
+          <div class="controls" style="margin-bottom:12px">
+            <input id="search" class="grow" type="text" placeholder="Search title or description…" />
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="dueSoon">Due Soon</option>
+              <option value="overdue">Overdue</option>
+            </select>
+            <select id="sort">
+              <option value="dueAsc">Due date ↑</option>
+              <option value="dueDesc">Due date ↓</option>
+              <option value="createdDesc">Recently added</option>
+              <option value="createdAsc">Oldest first</option>
+            </select>
+            <select id="lead">
+              <option value="15">Remind 15m</option>
+              <option value="30">Remind 30m</option>
+              <option value="60" selected>Remind 1h</option>
+              <option value="120">Remind 2h</option>
+              <option value="1440">Remind 1d</option>
+            </select>
+            <button id="clearCompleted" class="btn btn-danger">Clear Completed</button>
+          </div>
+
+          <div id="list" class="list" role="list"></div>
+          <div id="empty" class="empty" style="display:none">No tasks found. Add one on the left </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
